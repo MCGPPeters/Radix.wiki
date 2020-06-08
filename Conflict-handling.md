@@ -11,3 +11,5 @@ The best approach for checking for and handling true concurrency conflicts (as o
   - If successful, we are END
 
 Radix assumes the event store properly supports optimistic concurrency
+
+There is a function delegate, that represents the (potentially very complex) logic of conflict determination, that has to be provided as an setting of the bounded context (CheckForConflict).
