@@ -2,7 +2,7 @@ A command is atomic. If there is a true concurrency conflict (according to busin
 
 The best approach for checking for and handling true concurrency conflicts (as opposed to technical optimistic concurrency exceptions) is to:
 
-- Get all events since the expected version ( > the expected version, which is maintained by the runtime as part of the (meta) state of the aggregate actor) from the event stream. For each event (could be none) check if there is a conflict according to business defined rules (conflict resolution). 
+- Get all events since the expected version ( > the expected version, which is maintained by the runtime as part of the (meta) state of the aggregate actor) from the event stream. For each of resulting event (could be none) check if there is a conflict according to business defined rules (conflict resolution). 
     - If the are no conflicts, apply the event to the currents state and set the expected version to the version of the applied event. Go to the next step. 
     - Otherwise there is a true concurrency conflict. Discard the command (and signal the issuer of the command => todo). END
 - Evaluate the command and get the resulting transient events if the command could be handled given the current state. Try to append these events to the event stream in the event store 
