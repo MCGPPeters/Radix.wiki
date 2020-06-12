@@ -1,0 +1,3 @@
+Radix encourages a strict separation between command based user interface components, to let user execute tasks, and read only user interface components (queries / read models). These components can be combined in a composite user interface containing combinations of the two.
+
+Read only components receive notifications of events from the event store and update their state in (near) real time. Speaking in terms of event sourcing, these components are read models / projection based. These components set an initial state when first loading up. This initial state can come from any external source, for instance a backend read model. While these components are loaded, they will only receive updates from the event store that can be applied to the local state.
