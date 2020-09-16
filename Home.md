@@ -10,7 +10,7 @@ The actors / aggregates (from hereon plainly called aggregates) have a runtime c
     Aggregate<InventoryItemCommand, InventoryItemEvent> inventoryItem = 
         context.Create(InventoryItem.Decide, InventoryItem.Update););
 ```
-Aggregates can only receive command messages. Only valid commands are processed. What valid means is explicitly defined by the programmer. In response to a valid command an aggregate will produce zero or more events. Command messages can only be sent to an aggregate via its `Address` via its `Accept` method. There is no way change the globally known state of an aggregate by directly updating its properties. 
+Aggregates can only receive command messages. Only valid commands are processed. What valid means is explicitly defined by the programmer. In response to a valid command an aggregate will produce zero or more events. Command messages can only be sent to an aggregate via its `Address` via its `Accept` method.
 
 ```
     // Create a validated command
