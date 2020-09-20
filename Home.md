@@ -30,7 +30,7 @@ Aggregates can only receive command messages. Only valid commands are processed.
             break;
     }
 ```
-The state of the aggregate is defined by a plain type, in this example the `InventoryItem`.
+The state of the aggregate is defined by a plain type, in this example the `InventoryItem`. Make sure it has read only semantics, like a record with init only properties.
 ```
     public record InventoryItem
     {
