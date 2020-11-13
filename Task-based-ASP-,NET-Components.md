@@ -125,7 +125,7 @@ As you probably have noticed, there is no Razor syntax involved. HTML markup is 
 
 The above code will generate the following markup:
 ```
-<h1>Add new item</h1>
+        <h1>Add new item</h1>
         <div class="form-group">
             <label for="idInput">Id</label>
             <input class="form-control" id="idInput">
