@@ -1,4 +1,5 @@
- `[Route("/Add")]
+ ```
+[Route("/Add")]
     public class AddInventoryItemComponent : Component<AddInventoryItemViewModel, InventoryItemCommand, InventoryItemEvent, Json>
     {
 
@@ -104,4 +105,7 @@
 
             return node;
         }
-    }`
+    }
+
+```
+
