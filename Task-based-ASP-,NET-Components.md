@@ -1,0 +1,3 @@
+Due to the fact Radix encourages the use of task based user interfaces, it comes with a component library that is geared towards building task based components for ASP .NET. Based on Microsoft.AspNetCore.Components, this is based on the same library where Razor components are based on. This means they can be used in Blazor applications as a replacement for (but potentially coexisting with) Razor components.
+
+The library uses the 'model view update' pattern as the central concept and was heavily inspired by (are partially ported from)  
