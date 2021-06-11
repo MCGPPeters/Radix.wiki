@@ -101,4 +101,4 @@ This is the place where you update the state of the ViewModel. It is a virtual m
 ```CS
 protected virtual Update<TViewModel, TEvent> Update { get; } = (state, events) => state;
 ```
-The Update<TViewModel, TEvent> takes a TViewModel (effectively a read model) and a TEvent. To update the state, apply the event in any way it makes sense for this component so that it represents the correct new state. After the Update function is called, and the state has actually changed, it will rerender the component, calling the View function with the new ViewModel state.  
+The Update<TViewModel, TEvent> takes a TViewModel (effectively a read model) and a TEvent. To update the state, apply the event in any way it makes sense for this component so that it represents the correct new state. After the Update function is called, and the state has actually changed (preventing unneeded rendering), it will rerender the component, calling the View function with the new ViewModel state.  
