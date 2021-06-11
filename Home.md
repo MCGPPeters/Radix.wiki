@@ -3,7 +3,7 @@ Radix' philosophy is centered around the fact that aggregates, just like actors 
 
 The actors / aggregates (from hereon plainly called aggregates) have a runtime context and it is only via this context that a reference to an (new) aggregate can be acquired. This reference is represented by an `Address`. Within Radix the context is aptly named `BoundedContext<TCommand, TEvent, TFormat>`. `TCommand `and `TEvent `respectively represent the top in the hierarchy of message types for commands and events that are valid within the bounded context. `TFormat` is the message serialization format. Radix provides `Json` as a type out of the box, but it is a mere alias for a string type.
 
-```
+```CS
     BoundedContext<InventoryItemCommand, InventoryItemEvent, Json> context = 
         new BoundedContext<InventoryItemCommand, InventoryItemEvent, Json>(new BoundedContextSettings<InventoryItemEvent, Json>( ... ));
     /// Create an instance of an aggregate. The aggregate is identified by an Address
@@ -12,7 +12,7 @@ The actors / aggregates (from hereon plainly called aggregates) have a runtime c
 ```
 Aggregates can only receive command messages. Only valid commands are processed. What valid means is explicitly defined by the programmer. In response to a valid command an aggregate will produce zero or more events. Command messages can only be sent to an aggregate via its `Address` via its `Accept` method.
 
-```
+```CS
     // Create a validated command
     Validated<InventoryItemCommand> removeItems = RemoveItemsFromInventory.Create(1, 1);
     // Send the command via the Accept method on the Aggregate
@@ -31,7 +31,7 @@ Aggregates can only receive command messages. Only valid commands are processed.
     }
 ```
 The state of the aggregate is defined by a plain type, in this example the `InventoryItem`. Make sure it has read only semantics, like a record with init only properties.
-```
+```CS
     public record InventoryItem
     {
         
@@ -60,7 +60,7 @@ The state of the aggregate is defined by a plain type, in this example the `Inve
 You might have noticed there was no reference to this type directly in the code above. Instances of the state are created by the runtime of Radix. Hence a parameter less constructor is mandatory (and code will not compile of it does not have it). As a convention the empty constructor defines what an empty instance of the state means for that type. 
 
 The `Create` method on the `BoundedContext` does however take strongly typed instances of 2 delegates, a `Decide` and an `Accept` delegate, that have a generic type reference to the type of the state. These 2 delegates define what it means to process a Command (`Decide`) and how the state should be updated when one or more events were generated as a consequence of processing the command (`Update`). In general `Decide` embodies all command handlers and `Update` the event handlers.
-```
+```CS
     public static Update<InventoryItem, InventoryItemEvent> Update = (state, events) =>
     {
         return events.
