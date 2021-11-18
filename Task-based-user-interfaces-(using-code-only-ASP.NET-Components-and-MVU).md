@@ -28,29 +28,61 @@ a table containing a list of inventory items.
             );
         }
 
-        private static Node[] GetInventoryItemNodes(IEnumerable<(long id, string name, bool activated)> inventoryItems) =>
-            inventoryItems.Select(
-                inventoryItem =>
-                    tr(
-                        None,
-                        td(
-                            None,
-                            navLinkMatchAll(
-                                new[] { href($"/Details/{inventoryItem.id}") },
-                                text(inventoryItem.name))),
-                        // conditional formating is easy
-                        inventoryItem.activated
-                        ? td(
-                            None,
-                            navLinkMatchAll(
-                                new[] { href($"/Deactivate/{inventoryItem.id}") },
-                                text("Deactivate")))
-                        : td(
-                            None,
-                            navLinkMatchAll(
-                                new[] { href($"/Activate/{inventoryItem.id}") },
-                                text("Activate"))))).ToArray();
-    }
+         private static Node[] GetInventoryItemNodes(IEnumerable<InventoryItemModel>? inventoryItems) =>
+        inventoryItems?
+            .Select(inventoryItem =>
+                tr
+                (
+                    td
+                    (
+                        navLinkMatchAll
+                        (
+                            new[]
+                            {
+                                href($"/Details/{inventoryItem.id}")
+                            },
+                            text
+                            (
+                                inventoryItem.name ?? string.Empty
+                            )
+                        )
+                    ),
+                    // conditional output
+                    inventoryItem.activated
+                    ?
+                        td
+                        (
+                            navLinkMatchAll
+                            (
+                                new[]
+                                {
+                                    href($"/Deactivate/{inventoryItem.id}")
+                                },
+                                text
+                                (
+                                    "Deactivate"
+                                )
+                            )
+                        )
+                    :
+                        td
+                        (
+                            navLinkMatchAll
+                            (
+                                new[]
+                                {
+                                    href($"/Activate/{inventoryItem.id}")
+                                },
+                                text
+                                (
+                                    "Activate"
+                                )
+                            )
+                        )
+                    )
+            ).ToArray()
+        ??
+            Array.Empty<Node>();
 ```
 Another example shows how responding to events works. It is an excerpt from the AddInventoryComponent that shows how a button click event is handled and how a command is dispatched. If the command is handled successfully, it navigates back to the IndexComponent, otherwise, it shows a (Bootstrap) toast with validation errors.
 ```CS
